@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8ed">
+<title>Sai Guru Nirthalaya | Monthly Fee Payment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ed;color:#4b202d;font-family:Georgia,'Times New Roman',serif}
+.page{min-height:100vh;background:url("background.png") center center/cover no-repeat;display:flex;align-items:center}
+main{width:min(1440px,100%);margin:auto;padding:34px 5%;display:grid;grid-template-columns:42% 58%;align-items:center;gap:24px}
+.art{min-height:590px}
+.content{text-align:center}
+.welcome{font-size:27px;font-style:italic;color:#916b68;margin:0 0 4px}
+h1{font-size:clamp(40px,5vw,68px);line-height:1.08;color:#800d2d;margin:0}
+.subtitle{font-size:18px;font-style:italic;color:#916b68;margin:9px 0 26px}
+.panel{max-width:760px;margin:auto;padding:26px 28px 28px;background:#fffdf9ed;border:1px solid #dfc69f;border-radius:22px;box-shadow:0 10px 28px #5b2f260c}
+.panel h2{font-size:29px;color:#800d2d;margin:0 0 18px}
+.due{background:#fff0d9;border-radius:11px;padding:13px 10px;margin-bottom:20px;font-size:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+label{display:block;font-size:16px;margin:0 0 7px}
+select{width:100%;padding:13px;border:1px solid #d8c19e;border-radius:9px;background:#fffdfa;color:#4b202d;font:15px Arial,sans-serif}
+select:focus{outline:2px solid #d9b77e}
+.pay{width:100%;margin-top:18px;padding:15px;border:0;border-radius:11px;background:#800d2d;color:#fff;font: bold 17px Georgia;cursor:pointer}
+.pay:hover{background:#650b25}
+.note{font-size:15px;text-align:left;margin:17px 0 5px}
+.amount{font-size:14px;color:#8c6c68;text-align:left;margin:8px 0 0}
+footer{text-align:center;color:#6d3d46;font-size:15px;margin:22px 0 0}
+@media(max-width:800px){
+ .page{background-position:30% center;background-size:auto 100%;background-attachment:fixed}
+ main{grid-template-columns:1fr;padding:25px 15px 30px;gap:0}
+ .art{min-height:120px}
+ .content{width:100%}
+ .welcome{font-size:22px}
+ h1{font-size:clamp(35px,9vw,48px)}
+ .subtitle{font-size:15px;margin:7px 0 18px}
+ .panel{padding:21px 17px;border-radius:17px}
+ .panel h2{font-size:25px}
+ .due{font-size:14px}
+ .fields{grid-template-columns:1fr;gap:12px}
+ select{font-size:16px;min-height:48px}
+ .pay{min-height:50px}
+}
+@media(max-width:380px){main{padding-left:11px;padding-right:11px}.panel{padding:18px 13px}}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+  <div class="art" aria-hidden="true"></div>
+  <section class="content">
+    <p class="welcome">Welcome to</p>
+    <h1>Sai Guru Nirthalaya</h1>
+    <p class="subtitle">Complete Training in Bharatanatyam</p>
+    <section class="panel" id="payment">
+      <h2>Monthly Fee Payment</h2>
+      <div class="due">Monthly fees are due on the <strong>2nd Sunday</strong> of every month.</div>
+      <div class="fields">
+        <div>
+          <label for="student">Student Name</label>
+          <select id="student"><option value="">Select Student</option></select>
+        </div>
+        <div>
+          <label for="month">Fees Month</label>
+          <select id="month"><option value="">Select Month</option></select>
+        </div>
+      </div>
+      <button class="pay" id="pay" type="button">Pay through GPay →</button>
+      <p class="note">Payment note: Student Name – Month Fees</p>
+      <p class="amount">Amount is not displayed on this page.</p>
+    </section>
+    <footer>Let the Rhythm of Dance Fill Your Life...</footer>
+  </section>
+</main>
+</div>
+<script>
+const UPI_ID = "saigurunirthalaya-1@oksbi";
+const STUDENTS = ["Deepthi","karthika","Keerthi Lekshmi","vandhana Krishna","Pallavi","Nandhana R","Nandhana SR","AKshara","Athira RS","Geethusri"]; // Add or edit student names here
+const MONTHLY_FEE_PAISE = 50000; // Current amount configured in this file: ₹500. Not shown on the page.
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const studentSelect = document.getElementById("student");
+const monthSelect = document.getElementById("month");
+STUDENTS.forEach(name => studentSelect.add(new Option(name, name)));
+MONTHS.forEach(name => monthSelect.add(new Option(name, name)));
+document.getElementById("pay").addEventListener("click", () => {
+  const student = studentSelect.value;
+  const month = monthSelect.value;
+  if (!student || !month) {
+    alert("Please select Student Name and Fees Month.");
+    return;
+  }
+  if (MONTHLY_FEE_PAISE <= 0) {
+    alert("Please set the monthly fee in the website code first.");
+    return;
+  }
+  const note = student + " - " + month + " Fees";
+  const upiUrl = "upi://pay?pa=" + encodeURIComponent(UPI_ID)
+    + "&pn=" + encodeURIComponent("Sai Guru Nirthalaya")
+    + "&am=" + (MONTHLY_FEE_PAISE / 100).toFixed(2)
+    + "&cu=INR&tn=" + encodeURIComponent(note);
+  window.location.href = upiUrl;
+});
+</script>
+</body>
+</html>
